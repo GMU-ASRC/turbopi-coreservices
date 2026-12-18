@@ -249,8 +249,8 @@ class ButtonManager:
         self.key2_sm.holding = lambda: asm.send('b2_add_H')
         self.key2_sm.done = lambda: asm.send('reset')
 
-        asm.disable = self.clear_claims
-        asm.enable = self.start_listening_both
+        asm.disable = self.clear_claim_2
+        asm.enable = self.start_listening_2
 
     def btn_event(self, channel, state):
         """Handle a button event.
@@ -325,6 +325,12 @@ class ButtonManager:
         """Stop listening and release both pins."""
         print("Removing edge listeners")
         self.clear_claim_pin(1)
+        self.clear_claim_pin(2)
+
+    def start_listening_2(self):
+        self.start_listen_pin(2)
+
+    def clear_claim_2(self):
         self.clear_claim_pin(2)
 
     def bootup_check(self):
