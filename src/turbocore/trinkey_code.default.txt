@@ -5,13 +5,14 @@ import neopixel
 ring = neopixel.NeoPixel(board.DATA, 8, brightness=0.2)
 
 while True:
-    parts = sys.stdin.readline().split()   # e.g. "3 255 0 0"
+    parts = sys.stdin.readline().split() # "all 0 255 0 0.2"
     try:
-        target, r, g, b = parts
+        target, r, g, b, brightness = parts
         color = (int(r), int(g), int(b))
         if target == "all":
             ring.fill(color)
         else:
             ring[int(target)] = color
+        ring.brightness = float(brightness)
     except (ValueError, IndexError):
         pass
