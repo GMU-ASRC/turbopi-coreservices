@@ -1,3 +1,4 @@
+from functools import cache
 from serial import Serial
 import time
 import serial
@@ -10,7 +11,7 @@ TRINKEY_PID = 0x8156
 
 def find_trinkey(vid=ADAFRUIT_VID, pid=TRINKEY_PID) -> str:
     for port in list_ports.comports():
-        if port.vid == ADAFRUIT_VID and port.pid == TRINKEY_PID:
+        if port.vid == vid and port.pid == pid:
             return port.device
     raise RuntimeError("Trinkey not found")
 
@@ -27,5 +28,6 @@ def set_led(trinkey: Serial, r: int, g: int, b: int, target: str = "all") -> Non
     trinkey.write(f"{target} {r} {g} {b}\n".encode())
 
 
-def get_default_trinkey(*args, **kwargs) -> str:
-    return serial.Serial(find_trinkey(), *args, timeout=1, **kwargs)
+@cache
+def get_default_trinkey(timeout: float = 1, **kwargs) -> Serial:
+    return Serial(find_trinkey(), timeout=timeout, **kwargs)
