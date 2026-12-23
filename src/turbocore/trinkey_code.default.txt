@@ -1,0 +1,17 @@
+import sys
+import board
+import neopixel
+
+ring = neopixel.NeoPixel(board.DATA, 8, brightness=0.2)
+
+while True:
+    parts = sys.stdin.readline().split()   # e.g. "3 255 0 0"
+    try:
+        target, r, g, b = parts
+        color = (int(r), int(g), int(b))
+        if target == "all":
+            ring.fill(color)
+        else:
+            ring[int(target)] = color
+    except (ValueError, IndexError):
+        pass
