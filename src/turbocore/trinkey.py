@@ -28,6 +28,10 @@ def set_led(trinkey: Serial, r: int, g: int, b: int, target="all", brightness=0.
     trinkey.write(f"{target} {r} {g} {b} {brightness}\n".encode())
 
 
+def reset(trinkey: Serial) -> None:
+    set_led(trinkey, 0, 0, 0)
+
+
 @cache
 def get_default_trinkey(timeout: float = 1, **kwargs) -> Serial:
     trinkey = Serial(find_trinkey(), timeout=timeout, **kwargs)
