@@ -11,6 +11,8 @@ dependencies = [
   "rpi_ws281x",
   "textual",
   "rich",
+  "werkzeug",
+  "json-rpc",
 ]
 description = "Code to interface with HiWonder Rasadapter for TurboPi"
 readme = "README.md"
