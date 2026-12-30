@@ -4,7 +4,7 @@ from jsonrpc import dispatcher
 
 from rasadapter4 import motors, servos, chassis, front_sonar, battery
 
-from .util import handle_generic_error, fmap
+from .util import fmap
 
 
 rpc_param_num_err = "E01 - Invalid number of parameter!"
@@ -12,6 +12,21 @@ rpc_param_err = "E02 - Invalid parameter!"
 rpc_runtime_err = "E03 - Operation failed!"
 rpc_timeout_err = "E04 - Operation timeout!"
 rpc_not_callable_err = "E05 - Not callable"
+
+
+def handle_generic_error(func):
+    def wrapper(*args, **kwargs):
+        try:
+            ret = func(*args, **kwargs)
+            if ret is None:
+                return (True, (), func.__name__)
+            else:
+                return ret
+        except Exception as e:
+            print('error3:', e)
+            return (False, rpc_runtime_err, func.__name__)
+    wrapper.__name__ = func.__name__
+    return wrapper
 
 
 @dispatcher.add_method
