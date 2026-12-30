@@ -1,0 +1,13 @@
+[Unit]
+Description=rpc daemon
+
+[Service]
+Type=simple
+Restart=always
+RestartSec=5
+Environment=PYTHONUNBUFFERED=1
+ExecStart=/turbopy/.venv/bin/python -m turbocore.rpc.__init__
+ExecStop=/bin/systemctl kill turborpc
+
+[Install]
+WantedBy=multi-user.target
