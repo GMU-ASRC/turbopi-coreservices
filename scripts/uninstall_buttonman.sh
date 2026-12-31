@@ -21,6 +21,7 @@ function remove_service {
     rm /etc/systemd/system/$NAME
 }
 
+remove_service turborpc.service
 remove_service buttonman.service
 remove_service startup_beep.service
 remove_service batterywatcher.service

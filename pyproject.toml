@@ -1,7 +1,7 @@
 [project]
 name = "asrc_turbopi_services"
 # import-names = ["turbocore"]
-version = "0.0.1"
+version = "0.0.2"
 authors = [
   { name="Kevin Zhu", email="kzhu4@gmu.edu" },
 ]
@@ -11,6 +11,8 @@ dependencies = [
   "rpi_ws281x",
   "textual",
   "rich",
+  "werkzeug",
+  "json-rpc",
 ]
 description = "Code to interface with HiWonder Rasadapter for TurboPi"
 readme = "README.md"
